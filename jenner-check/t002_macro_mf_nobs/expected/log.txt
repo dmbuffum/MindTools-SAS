@@ -1,0 +1,76 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /**
+4            @file
+5            @brief Returns a numeric attribute of a dataset.
+6            @details Can be used in open code, eg as follows:
+7
+8                %put Number of observations=%mf_getattrn(sashelp.class,NLOBS);
+9                %put Number of variables = %mf_getattrn(sashelp.class,NVARS);
+10
+11           @param libds library.dataset
+12           @param attr Common values are NLOBS and NVARS, full list in [documentation](
+13             http://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a000212040.htm)
+14           @return output returns result of the attrn value supplied, or -1 and log
+15             message if error.
+16
+17           @version 9.2
+18           @author Allan Bowe
+19         **/
+20
+21         %macro mf_getattrn(
+22              libds
+23             ,attr
+24         )/*/STORE SOURCE*/;
+25           %local dsid rc;
+26           %let dsid=%sysfunc(open(&libds,is));
+27           %if &dsid = 0 %then %do;
+28             %put WARNING: Cannot open %trim(&libds), system message below;
+29             %put %sysfunc(sysmsg());
+30             -1
+31           %end;
+32           %else %do;
+33             %sysfunc(attrn(&dsid,&attr))
+34             %let rc=%sysfunc(close(&dsid));
+35           %end;
+36         %mend;/**
+37           @file
+38           @brief Returns number of logical (undeleted) observations.
+39           @details Beware - will not work on external database tables!
+40           Is just a convenience macro for calling <code> %mf_getattrn()</code>.
+41
+42                 %put Number of observations=%mf_nobs(sashelp.class);
+43
+44           <h4> Dependencies </h4>
+45           @li mf_getattrn.sas
+46
+47           @param libds library.dataset
+48
+49           @return output returns result of the attrn value supplied, or log message
+50             if error.
+51
+52
+53           @version 9.2
+54           @author Allan Bowe
+55
+56         **/
+57
+58         %macro mf_nobs(libds
+59         )/*/STORE SOURCE*/;
+60           %mf_getattrn(&libds,NLOBS)
+61         %mend;
+62         %put Number of observations=%mf_nobs(sashelp.class);
+63         data work.few; set sashelp.class; where age>13; run;
+Number of observations=19
+
+NOTE: There were 8 observations read from the data set SASHELP.CLASS.
+      WHERE age>13;
+NOTE: The data set WORK.FEW has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64         %put Older than 13=%mf_nobs(work.few);
+Older than 13=8

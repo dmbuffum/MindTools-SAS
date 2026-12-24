@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_mf_getquotedstr",
+  "source_file": "base/mf_getquotedstr.sas",
+  "source_blob_sha": "1b73780bd70f0633779b0a956a6345699270cec9",
+  "source_commit": "77aec4a9da994d3fcae6be5a0f255beee94d5eaa",
+  "notes": "Macro definition copied unmodified from base/mf_getquotedstr.sas (plus its helper macro where it calls one), followed by a short caller; no analysis logic changed."
+}

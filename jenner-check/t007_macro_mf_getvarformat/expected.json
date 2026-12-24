@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-24T14:45:23.267790Z",
+  "_captured_run_id": "r_da5f47d6b4864e27a4cc0b8b1e323759",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FMT has 1 observations and 1 variables.",
+    "format=DATE9."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

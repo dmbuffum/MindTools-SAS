@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_mf_nobs",
+  "source_file": "base/mf_nobs.sas",
+  "source_blob_sha": "3ad5ce3e5d7aeb0244a10ed7b0d8b1b3b1c08368",
+  "source_commit": "77aec4a9da994d3fcae6be5a0f255beee94d5eaa",
+  "notes": "Macro definition copied unmodified from base/mf_nobs.sas (plus its helper macro where it calls one), followed by a short caller; no analysis logic changed."
+}

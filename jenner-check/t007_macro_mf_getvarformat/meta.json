@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_macro_mf_getvarformat",
+  "source_file": "base/mf_getvarformat.sas",
+  "source_blob_sha": "64a1c4a8ab1c752f2f02ed538a0035ff3d6d3e32",
+  "source_commit": "77aec4a9da994d3fcae6be5a0f255beee94d5eaa",
+  "notes": "Macro definition copied unmodified from base/mf_getvarformat.sas (plus its helper macro where it calls one), followed by a short caller; no analysis logic changed."
+}
