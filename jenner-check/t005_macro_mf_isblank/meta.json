@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_macro_mf_isblank",
+  "source_file": "base/mf_isblank.sas",
+  "source_blob_sha": "4625506392dae031af55b6d4b681d9d3e1291f3e",
+  "source_commit": "77aec4a9da994d3fcae6be5a0f255beee94d5eaa",
+  "notes": "Macro definition copied unmodified from base/mf_isblank.sas (plus its helper macro where it calls one), followed by a short caller; no analysis logic changed."
+}

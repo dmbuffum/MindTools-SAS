@@ -1,0 +1,84 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /**
+4            @file
+5            @brief Returns the format of a variable
+6            @details Uses varfmt function to identify the format of a particular variable.
+7            Usage:
+8
+9                data test;
+10                  format str1 $1.  num1 datetime19.;
+11                  str2='hello mum!'; num2=666;
+12                  stop;
+13               run;
+14               %put %mf_getVarFormat(test,str1);
+15               %put %mf_getVarFormat(work.test,num1);
+16               %put %mf_getVarFormat(test,str2,force=1);
+17               %put %mf_getVarFormat(work.test,num2,force=1);
+18               %put %mf_getVarFormat(test,renegade);
+19
+20           returns:
+21
+22               $1.
+23               DATETIME19.
+24               $10.
+25               8.
+26               NOTE: Variable renegade does not exist in test
+27
+28           @param libds Two part dataset (or view) reference.
+29           @param var Variable name for which a format should be returned
+30           @param force Set to 1 to supply a default if the variable has no format
+31           @returns outputs format
+32
+33           @author Allan Bowe
+34           @version 9.2
+35         **/
+36
+37         %macro mf_getVarFormat(libds /* two level ds name */
+38               , var /* variable name from which to return the format */
+39               , force=0
+40         )/*/STORE SOURCE*/;
+41           %local dsid vnum vformat rc vlen vtype;
+42           /* Open dataset */
+43           %let dsid = %sysfunc(open(&libds));
+44           %if &dsid > 0 %then %do;
+45             /* Get variable number */
+46             %let vnum = %sysfunc(varnum(&dsid, &var));
+47             /* Get variable format */
+48             %if(&vnum > 0) %then %let vformat=%sysfunc(varfmt(&dsid, &vnum));
+49             %else %do;
+50                %put NOTE: Variable &var does not exist in &libds;
+51                %let rc = %sysfunc(close(&dsid));
+52                %return;
+53             %end;
+54           %end;
+55           %else %do;
+56             %put dataset &libds not opened! (rc=&dsid);
+57             %return;
+58           %end;
+59
+60           /* supply a default if no format available */
+61           %if %length(&vformat)<2 & &force=1 %then %do;
+62             %let vlen = %sysfunc(varlen(&dsid, &vnum));
+63             %let vtype = %sysfunc(vartype(&dsid, &vnum.));
+64             %if &vtype=C %then %let vformat=$&vlen..;
+65             %else %let vformat=8.;
+66           %end;
+67
+68
+69           /* Close dataset */
+70           %let rc = %sysfunc(close(&dsid));
+71           /* Return variable format */
+72           &vformat
+73         %mend;
+74         data work.fmt; format d date9.; d=0; run;
+
+NOTE: The data set WORK.FMT has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         %put format=%mf_getvarformat(work.fmt,d);
+format=DATE9.

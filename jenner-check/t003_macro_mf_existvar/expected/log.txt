@@ -1,0 +1,39 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /**
+4            @file
+5            @brief Checks if a variable exists in a data set.
+6            @details Returns 0 if the variable does NOT exist, and return the position of
+7              the var if it does.
+8              Usage:
+9
+10                 %put %mf_existvar(work.someds, somevar)
+11
+12           @param libds (positional) - 2 part dataset or view reference
+13           @param var (positional) - variable name
+14           @version 9.2
+15           @author Allan Bowe
+16         **/
+17
+18         %macro mf_existvar(libds /* 2 part dataset name */
+19               , var /* variable name */
+20         )/*/STORE SOURCE*/;
+21
+22           %local dsid rc;
+23           %let dsid=%sysfunc(open(&libds,is));
+24
+25           %if &dsid=0 or %length(&var)=0 %then %do;
+26             %put %sysfunc(sysmsg());
+27               0
+28           %end;
+29           %else %do;
+30               %sysfunc(varnum(&dsid,&var))
+31               %let rc=%sysfunc(close(&dsid));
+32           %end;
+33
+34         %mend;
+35         %put Age position=%mf_existvar(sashelp.class, Age);
+36         %put Missing var=%mf_existvar(sashelp.class, nosuchvar);
+Age position=3
+Missing var=0

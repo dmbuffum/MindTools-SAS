@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_mf_getvartype",
+  "source_file": "base/mf_getvartype.sas",
+  "source_blob_sha": "fc9bc367b5112663b6c9e577e81edd1e63e08835",
+  "source_commit": "77aec4a9da994d3fcae6be5a0f255beee94d5eaa",
+  "notes": "Macro definition copied unmodified from base/mf_getvartype.sas (plus its helper macro where it calls one), followed by a short caller; no analysis logic changed."
+}

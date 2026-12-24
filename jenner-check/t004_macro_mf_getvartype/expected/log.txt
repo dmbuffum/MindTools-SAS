@@ -1,0 +1,55 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /**
+4            @file
+5            @brief Returns variable type - Character (C) or Numeric (N)
+6            @details
+7          Usage:
+8
+9                data test;
+10                  length str $1.  num 8.;
+11                  stop;
+12               run;
+13               %put %mf_getvartype(test,str);
+14               %put %mf_getvartype(work.test,num);
+15
+16
+17
+18           @param libds Two part dataset (or view) reference.
+19           @param var the variable name to be checked
+20           @return output returns C or N depending on variable type.  If variable
+21             does not exist then a blank is returned and a note is written to the log.
+22
+23           @version 9.2
+24           @author Allan Bowe
+25
+26         **/
+27
+28         %macro mf_getvartype(libds /* two level name */
+29               , var /* variable name from which to return the type */
+30         )/*/STORE SOURCE*/;
+31           %local dsid vnum vtype rc;
+32           /* Open dataset */
+33           %let dsid = %sysfunc(open(&libds));
+34           %if &dsid. > 0 %then %do;
+35             /* Get variable number */
+36             %let vnum = %sysfunc(varnum(&dsid, &var));
+37             /* Get variable type (C/N) */
+38             %if(&vnum. > 0) %then %let vtype = %sysfunc(vartype(&dsid, &vnum.));
+39             %else %do;
+40                %put NOTE: Variable &var does not exist in &libds;
+41                %let vtype = %str( );
+42             %end;
+43           %end;
+44           %else %put dataset &libds not opened! (rc=&dsid);
+45
+46           /* Close dataset */
+47           %let rc = %sysfunc(close(&dsid));
+48           /* Return variable type */
+49           &vtype
+50         %mend;
+51         %put Name type=%mf_getvartype(sashelp.class,Name);
+52         %put Age type=%mf_getvartype(sashelp.class,Age);
+Name type=C
+Age type=N

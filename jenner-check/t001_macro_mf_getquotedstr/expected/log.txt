@@ -1,0 +1,55 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /**
+4            @file
+5            @brief Adds custom quotes / delimiters to a  delimited string
+6            @details Can be used in open code, eg as follows:
+7
+8              %put %mf_getquotedstr(blah   blah  blah);
+9
+10           which returns:
+11         > 'blah','blah','blah'
+12
+13           @param in_str the unquoted, spaced delimited string to transform
+14           @param dlm= the delimeter to be applied to the output (default comma)
+15           @param indlm= the delimeter used for the input (default is space)
+16           @param quote= the quote mark to apply (S=Single, D=Double). If any other value
+17             than uppercase S or D is supplied, then that value will be used as the
+18             quoting character.
+19           @return output returns a string with the newly quoted / delimited output.
+20
+21           @version 9.2
+22           @author Allan Bowe
+23         **/
+24
+25
+26         %macro mf_getquotedstr(IN_STR,DLM=%str(,),QUOTE=S,indlm=%str( )
+27         )/*/STORE SOURCE*/;
+28           %if &quote=S %then %let quote=%str(%');
+29           %else %if &quote=D %then %let quote=%str(%");
+30           %else %let quote=%str();
+31           %local i item buffer;
+32           %let i=1;
+33           %do %while (%qscan(&IN_STR,&i,%str(&indlm)) ne %str() ) ;
+34             %let item=%qscan(&IN_STR,&i,%str(&indlm));
+35             %if %bquote(&QUOTE) ne %then %let item=&QUOTE%qtrim(&item)&QUOTE;
+36             %else %let item=%qtrim(&item);
+37
+38             %if (&i = 1) %then %let buffer =%qtrim(&item);
+39             %else %let buffer =&buffer&DLM%qtrim(&item);
+40
+41             %let i = %eval(&i+1);
+42           %end;
+43
+44           %let buffer=%sysfunc(coalescec(%qtrim(&buffer),&QUOTE&QUOTE));
+45
+46           &buffer
+47
+48         %mend;
+49         %put %mf_getquotedstr(blah   blah  blah);
+50         %put %mf_getquotedstr(Alfred Alice Barbara,quote=D);
+51         %put %mf_getquotedstr(a|b|c,indlm=|,dlm=%str(,),quote=S);
+'blah','blah','blah'
+"Alfred","Alice","Barbara"
+'a','b','c'
